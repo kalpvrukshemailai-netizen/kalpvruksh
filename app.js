@@ -267,22 +267,35 @@ window.addEventListener('scroll', () => {
 // ---- Hamburger Menu ----
 const hamburger = document.getElementById('navHamburger');
 const navLinks  = document.getElementById('navLinks');
+
+function openMobileMenu() {
+  navLinks.classList.add('open');
+  hamburger.classList.add('active');
+  hamburger.setAttribute('aria-expanded', 'true');
+}
+
+function closeMobileMenu() {
+  navLinks.classList.remove('open');
+  hamburger.classList.remove('active');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+
 hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  const spans = hamburger.querySelectorAll('span');
-  if (navLinks.classList.contains('open')) {
-    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-    spans[1].style.opacity   = '0';
-    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-  } else {
-    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
-  }
+  navLinks.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
 });
+
+// Close when a nav link is clicked
 navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
-  });
+  link.addEventListener('click', closeMobileMenu);
+});
+
+// Close when clicking outside the navbar
+document.addEventListener('click', e => {
+  if (navLinks.classList.contains('open') &&
+      !navLinks.contains(e.target) &&
+      !hamburger.contains(e.target)) {
+    closeMobileMenu();
+  }
 });
 
 // ---- Background Particles ----
